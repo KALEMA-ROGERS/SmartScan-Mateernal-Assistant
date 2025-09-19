@@ -31,6 +31,7 @@ export const UltrasoundAnalysis = ({ onAnalysisComplete }: UltrasoundAnalysisPro
             // Simulate analysis completion with realistic results
             setTimeout(() => {
               const mockResult: AnalysisResult = {
+                id: `SCAN-${Date.now()}`,
                 fetalPosition: Math.random() > 0.7 ? 'breech' : 'vertex',
                 gestationalAge: Math.floor(Math.random() * 10) + 32, // 32-42 weeks
                 bpdMeasurement: Math.floor(Math.random() * 20) + 70, // 70-90mm
@@ -41,7 +42,13 @@ export const UltrasoundAnalysis = ({ onAnalysisComplete }: UltrasoundAnalysisPro
                   "Schedule follow-up in 2 weeks",
                   "Monitor fetal movement"
                 ],
-                timestamp: new Date()
+                timestamp: new Date(),
+                measurements: {
+                  bpd: Math.floor(Math.random() * 20) + 70,
+                  hc: Math.floor(Math.random() * 30) + 310,
+                  ac: Math.floor(Math.random() * 40) + 260,
+                  fl: Math.floor(Math.random() * 10) + 60
+                }
               };
               
               if (mockResult.fetalPosition === 'breech') {

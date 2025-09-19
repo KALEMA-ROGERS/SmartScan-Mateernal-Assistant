@@ -1,3 +1,4 @@
+import { useState, useRef } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -6,9 +7,14 @@ import { Progress } from "@/components/ui/progress";
 import { Upload, Camera, Activity, AlertTriangle, CheckCircle, Clock } from "lucide-react";
 import { UltrasoundAnalysis } from "./UltrasoundAnalysis";
 import { ResultsDisplay } from "./ResultsDisplay";
-import { useState } from "react";
+import { MultiImageUpload } from "./MultiImageUpload";
+import { SettingsPanel } from "./SettingsPanel";
+import { HelpSystem } from "./HelpSystem";
+import { PrintableReport } from "./PrintableReport";
+import { useToast } from "@/hooks/use-toast";
 
 export interface AnalysisResult {
+  id: string;
   fetalPosition: 'vertex' | 'breech' | 'transverse';
   gestationalAge: number;
   bpdMeasurement: number;
@@ -16,20 +22,99 @@ export interface AnalysisResult {
   riskLevel: 'low' | 'moderate' | 'high';
   recommendations: string[];
   timestamp: Date;
+  measurements: {
+    bpd: number;
+    hc: number;
+    ac: number;
+    fl: number;
+  };
 }
 
 export const Dashboard = () => {
-  const [currentView, setCurrentView] = useState<'upload' | 'analysis' | 'results'>('upload');
+  const { toast } = useToast();
+  const printRef = useRef<HTMLDivElement>(null);
+  const [currentView, setCurrentView] = useState<'upload' | 'analysis' | 'results' | 'multi-upload'>('upload');
   const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
+  const [showSettings, setShowSettings] = useState(false);
+  const [showHelp, setShowHelp] = useState(false);
+  const [showPrintPreview, setShowPrintPreview] = useState(false);
+  const [recentScans] = useState([
+    { id: '1', date: '2024-01-15', patient: 'Patient A', risk: 'low', gestationalAge: 28 },
+    { id: '2', date: '2024-01-14', patient: 'Patient B', risk: 'moderate', gestationalAge: 32 },
+    { id: '3', date: '2024-01-13', patient: 'Patient C', risk: 'high', gestationalAge: 24 },
+  ]);
 
   const handleAnalysisComplete = (result: AnalysisResult) => {
-    setAnalysisResult(result);
+    // Add id and measurements to the result
+    const enhancedResult = {
+      ...result,
+      id: `SCAN-${Date.now()}`,
+      measurements: {
+        bpd: result.bpdMeasurement,
+        hc: 320,
+        ac: 280,
+        fl: 65
+      }
+    };
+    setAnalysisResult(enhancedResult);
     setCurrentView('results');
   };
 
   const handleNewScan = () => {
     setCurrentView('upload');
     setAnalysisResult(null);
+  };
+
+  const handleMultiImageSelected = (images: any[]) => {
+    if (images.length > 0) {
+      toast({
+        title: "Images Uploaded",
+        description: `${images.length} images ready for batch analysis`,
+      });
+    }
+  };
+
+  const handlePrint = () => {
+    if (printRef.current) {
+      const printContent = printRef.current.innerHTML;
+      const printWindow = window.open('', '_blank');
+      if (printWindow) {
+        printWindow.document.write(`
+          <html>
+            <head>
+              <title>SmartScan Analysis Report</title>
+              <style>
+                body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+                @media print { body { margin: 0; padding: 0; } }
+              </style>
+            </head>
+            <body>${printContent}</body>
+          </html>
+        `);
+        printWindow.document.close();
+        printWindow.print();
+      }
+    }
+  };
+
+  const handleExport = () => {
+    if (analysisResult) {
+      const data = JSON.stringify(analysisResult, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `smartscan-analysis-${analysisResult.id}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      toast({
+        title: "Analysis Exported",
+        description: "Analysis data has been downloaded successfully",
+      });
+    }
   };
 
   const stats = [

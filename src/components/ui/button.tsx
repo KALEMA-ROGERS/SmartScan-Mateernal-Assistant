@@ -17,6 +17,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         success: "bg-success text-success-foreground hover:bg-success/90 shadow-medical",
         warning: "bg-warning text-warning-foreground hover:bg-warning/90 shadow-medical",
+        medical: "bg-medical-primary text-white hover:bg-medical-primary/90 shadow-medical",
       },
       size: {
         default: "h-10 px-4 py-2",
