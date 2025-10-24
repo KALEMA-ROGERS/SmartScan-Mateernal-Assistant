@@ -56,7 +56,7 @@ export const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(
     const getRiskColor = (risk: string) => {
       switch (risk) {
         case 'high': return 'text-red-600';
-        case 'moderate': return 'text-yellow-600';
+        case 'moderate': return 'text-blue-500'; // blue for moderate risk
         default: return 'text-green-600';
       }
     };
@@ -96,7 +96,7 @@ export const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(
 
         {/* Patient Information */}
         {patientInfo && (
-          <Card className="mb-6 print:shadow-none print:border-2">
+          <Card className="mb-6 bg-card border border-border/50 shadow-medical print:shadow-none print:border-2 rounded-xl">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-lg">
                 <User className="h-5 w-5" />
@@ -135,7 +135,7 @@ export const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(
         )}
 
         {/* Analysis Summary */}
-        <Card className="mb-6 print:shadow-none print:border-2">
+  <Card className="mb-6 bg-card border border-border/50 shadow-medical print:shadow-none print:border-2 rounded-xl">
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2 text-lg">
               <Activity className="h-5 w-5" />
@@ -178,7 +178,7 @@ export const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(
         </Card>
 
         {/* Detailed Measurements */}
-        <Card className="mb-6 print:shadow-none print:border-2">
+  <Card className="mb-6 bg-card border border-border/50 shadow-medical print:shadow-none print:border-2 rounded-xl">
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2 text-lg">
               <FileText className="h-5 w-5" />
@@ -214,7 +214,7 @@ export const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(
         </Card>
 
         {/* Recommendations */}
-        <Card className="mb-6 print:shadow-none print:border-2">
+  <Card className="mb-6 bg-card border border-border/50 shadow-medical print:shadow-none print:border-2 rounded-xl">
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2 text-lg">
               <Shield className="h-5 w-5" />
@@ -235,12 +235,12 @@ export const PrintableReport = forwardRef<HTMLDivElement, PrintableReportProps>(
 
         {/* Disclaimer */}
         <div className="border-t pt-6 print:pt-4">
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="h-5 w-5 text-yellow-600 mt-0.5 flex-shrink-0" />
+              <AlertTriangle className="h-5 w-5 text-blue-500 mt-0.5 flex-shrink-0" />
               <div>
-                <h4 className="font-semibold text-yellow-800 mb-2">Medical Disclaimer</h4>
-                <p className="text-sm text-yellow-700">
+                <h4 className="font-semibold text-blue-800 mb-2">Medical Disclaimer</h4>
+                <p className="text-sm text-blue-700">
                   This AI-generated analysis is intended as a diagnostic aid only and should not replace 
                   professional medical judgment. All results must be reviewed and validated by a qualified 
                   healthcare professional. For any concerns or high-risk findings, immediate consultation 

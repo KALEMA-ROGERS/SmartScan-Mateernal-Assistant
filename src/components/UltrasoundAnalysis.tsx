@@ -33,9 +33,9 @@ export const UltrasoundAnalysis = ({ onAnalysisComplete }: UltrasoundAnalysisPro
               const mockResult: AnalysisResult = {
                 id: `SCAN-${Date.now()}`,
                 fetalPosition: Math.random() > 0.7 ? 'breech' : 'vertex',
-                gestationalAge: Math.floor(Math.random() * 10) + 32, // 32-42 weeks
-                bpdMeasurement: Math.floor(Math.random() * 20) + 70, // 70-90mm
-                confidence: Math.floor(Math.random() * 15) + 85, // 85-100%
+                gestationalAge: undefined, // should be set by real analysis
+                bpdMeasurement: undefined, // should be set by real analysis
+                confidence: undefined, // should be set by real analysis
                 riskLevel: Math.random() > 0.8 ? 'high' : Math.random() > 0.5 ? 'moderate' : 'low',
                 recommendations: [
                   "Continue routine monitoring",
@@ -44,10 +44,10 @@ export const UltrasoundAnalysis = ({ onAnalysisComplete }: UltrasoundAnalysisPro
                 ],
                 timestamp: new Date(),
                 measurements: {
-                  bpd: Math.floor(Math.random() * 20) + 70,
-                  hc: Math.floor(Math.random() * 30) + 310,
-                  ac: Math.floor(Math.random() * 40) + 260,
-                  fl: Math.floor(Math.random() * 10) + 60
+                  bpd: undefined,
+                  hc: undefined,
+                  ac: undefined,
+                  fl: undefined
                 }
               };
               
@@ -95,7 +95,7 @@ export const UltrasoundAnalysis = ({ onAnalysisComplete }: UltrasoundAnalysisPro
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Ultrasound Preview */}
-      <Card className="shadow-medical">
+            <Card className="bg-card border border-border/50 shadow-medical hover:shadow-elevated transition-all rounded-xl">
         <CardHeader>
           <CardTitle>Ultrasound Image Analysis</CardTitle>
           <CardDescription>AI-powered fetal position and gestational age assessment</CardDescription>

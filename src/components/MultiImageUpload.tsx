@@ -89,7 +89,7 @@ export const MultiImageUpload = ({ onImagesSelected, maxImages = 5 }: MultiImage
   };
 
   return (
-    <Card className="medical-card">
+  <Card className="bg-card border border-border/50 shadow-medical rounded-xl">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Image className="h-5 w-5" />
@@ -141,7 +141,7 @@ export const MultiImageUpload = ({ onImagesSelected, maxImages = 5 }: MultiImage
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {images.map((image) => (
               <div key={image.id} className="relative group">
-                <Card className="overflow-hidden">
+                <Card className="bg-card border border-border/50 shadow-medical rounded-xl overflow-hidden">
                   <div className="aspect-video relative">
                     <img
                       src={image.url}

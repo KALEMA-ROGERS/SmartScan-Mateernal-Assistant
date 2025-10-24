@@ -121,7 +121,7 @@ export const ResultsDisplay = ({ result, onNewScan }: ResultsDisplayProps) => {
         {/* Key Findings */}
         <div className="lg:col-span-2 space-y-6">
           {/* Fetal Position */}
-          <Card className="shadow-medical">
+          <Card className="bg-card border border-border/50 shadow-medical hover:shadow-elevated transition-all rounded-xl">
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
                 <PositionIcon className={`w-5 h-5 text-${positionInfo.color}`} />
@@ -156,7 +156,7 @@ export const ResultsDisplay = ({ result, onNewScan }: ResultsDisplayProps) => {
           </Card>
 
           {/* Gestational Age & BPD */}
-          <Card className="shadow-medical">
+          <Card className="bg-card border border-border/50 shadow-medical hover:shadow-elevated transition-all rounded-xl">
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
                 <Calendar className="w-5 h-5 text-primary" />
@@ -211,7 +211,7 @@ export const ResultsDisplay = ({ result, onNewScan }: ResultsDisplayProps) => {
         {/* Risk Assessment & Recommendations */}
         <div className="space-y-6">
           {/* Risk Level */}
-          <Card className="shadow-medical">
+          <Card className="bg-card border border-border/50 shadow-medical hover:shadow-elevated transition-all rounded-xl">
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
                 <TrendingUp className="w-5 h-5 text-primary" />
@@ -256,7 +256,7 @@ export const ResultsDisplay = ({ result, onNewScan }: ResultsDisplayProps) => {
           </Card>
 
           {/* Recommendations */}
-          <Card className="shadow-medical">
+          <Card className="bg-card border border-border/50 shadow-medical hover:shadow-elevated transition-all rounded-xl">
             <CardHeader>
               <CardTitle className="flex items-center space-x-2">
                 <FileText className="w-5 h-5 text-primary" />
@@ -276,7 +276,7 @@ export const ResultsDisplay = ({ result, onNewScan }: ResultsDisplayProps) => {
           </Card>
 
           {/* Next Steps */}
-          <Card className="shadow-medical border-primary/20 bg-primary/5">
+          <Card className="bg-primary/5 border border-primary/20 shadow-medical hover:shadow-elevated transition-all rounded-xl">
             <CardHeader>
               <CardTitle className="text-primary">Next Steps</CardTitle>
             </CardHeader>

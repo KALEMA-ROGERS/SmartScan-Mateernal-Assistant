@@ -1,73 +1,171 @@
-# Welcome to your Lovable project
+# SmartScan - Maternal Health AI Assistant
 
-## Project info
+## 📋 Overview
 
-**URL**: https://lovable.dev/projects/9f375052-08a5-4c0f-9825-5fe8c05b3e39
+SmartScan is an AI-powered maternal health assistant designed to support healthcare professionals in low-resource settings. The application provides intelligent obstetric ultrasound analysis, patient management, and comprehensive reporting features to improve maternal healthcare outcomes.
 
-## How can I edit this code?
+## ✨ Features
 
-There are several ways of editing your application.
+- **AI-Powered Ultrasound Analysis**: Advanced image analysis for obstetric ultrasounds
+- **Patient Management**: Comprehensive patient records and scan history tracking
+- **Image Annotation**: Interactive tools for marking and annotating ultrasound images
+- **Multi-Image Upload**: Batch processing of multiple ultrasound images
+- **Real-time Analytics**: Dashboard with key performance metrics and insights
+- **Risk Assessment**: Automated risk level detection and recommendations
+- **Printable Reports**: Generate professional medical reports
+- **Audit Logging**: Complete activity tracking for compliance
+- **Role-Based Access**: Separate access levels for administrators and clinicians
+- **Help System**: Integrated guidance and documentation
 
-**Use Lovable**
+## 🚀 Getting Started
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/9f375052-08a5-4c0f-9825-5fe8c05b3e39) and start prompting.
+### Prerequisites
 
-Changes made via Lovable will be committed automatically to this repo.
+- Node.js (v18 or higher)
+- npm or yarn package manager
 
-**Use your preferred IDE**
+### Installation
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
+1. Clone the repository:
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+git clone 
+cd SmartScan
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+2. Install dependencies:
+```sh
+npm install
+```
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+3. Start the development server:
+```sh
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The application will be available at `http://localhost:8080`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Build for Production
 
-**Use GitHub Codespaces**
+```sh
+npm run build
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+The production-ready files will be in the `dist` directory.
 
-## What technologies are used for this project?
+## 🛠️ Technology Stack
 
-This project is built with:
+- **Frontend Framework**: React 18
+- **Build Tool**: Vite
+- **Language**: TypeScript
+- **UI Components**: shadcn/ui
+- **Styling**: Tailwind CSS
+- **State Management**: React Query
+- **Routing**: React Router
+- **Charts**: Recharts
+- **Form Handling**: React Hook Form + Zod
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 📁 Project Structure
 
-## How can I deploy this project?
+```
+SmartScan/
+├── src/
+│   ├── components/        # React components
+│   │   ├── ui/           # shadcn/ui components
+│   │   ├── Dashboard.tsx
+│   │   ├── AuthPanel.tsx
+│   │   ├── PatientManager.tsx
+│   │   └── ...
+│   ├── models/           # TypeScript interfaces and types
+│   ├── lib/              # Utility functions
+│   ├── hooks/            # Custom React hooks
+│   ├── pages/            # Page components
+│   └── assets/           # Static assets
+├── public/               # Public static files
+└── ...
+```
 
-Simply open [Lovable](https://lovable.dev/projects/9f375052-08a5-4c0f-9825-5fe8c05b3e39) and click on Share -> Publish.
+## 👥 Default User Credentials
 
-## Can I connect a custom domain to my Lovable project?
+For testing purposes, the following default users are available:
 
-Yes, you can!
+- **Administrator**
+  - Username: `admin`
+  - Password: `admin123`
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- **Clinician**
+  - Username: `clinician`
+  - Password: `clinician123`
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+> ⚠️ **Important**: Change these credentials in production!
+
+## 🎨 Customization
+
+### Theming
+
+The application uses CSS variables for theming. You can customize colors in `src/index.css`:
+
+```css
+:root {
+  --primary: ...
+  --secondary: ...
+  /* etc */
+}
+```
+
+### Configuration
+
+Update configuration in `tailwind.config.ts` and `vite.config.ts` as needed.
+
+## 📊 Features in Detail
+
+### Ultrasound Analysis
+Upload ultrasound images for AI-powered analysis including:
+- Fetal position detection
+- Gestational age estimation
+- BPD (Biparietal Diameter) measurements
+- Comprehensive measurements (HC, AC, FL)
+- Risk level assessment
+
+### Patient Management
+- Create and manage patient records
+- Track scan history per patient
+- Associate scans with patient IDs
+- View historical data
+
+### Analytics Dashboard
+- Real-time statistics
+- Scan volume tracking
+- Risk case monitoring
+- Performance metrics
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 👨‍💻 Development Team
+
+Developed by KALEMA ROGERS and contributors.
+
+## 📧 Support
+
+For support, please open an issue in the GitHub repository or contact the development team.
+
+## 🙏 Acknowledgments
+
+- Built with modern web technologies
+- UI components from shadcn/ui
+- Icons from Lucide React
+
+---
+
+**Made with ❤️ for improving maternal healthcare worldwide**

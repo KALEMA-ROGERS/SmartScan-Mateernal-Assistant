@@ -47,6 +47,32 @@ export default {
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
+            primary: {
+              DEFAULT: '#2563eb', // blue-600
+              light: '#3b82f6',   // blue-500
+              dark: '#1e40af',    // blue-800
+            },
+            secondary: {
+              DEFAULT: '#64748b', // slate-500
+              light: '#cbd5e1',   // slate-200
+              dark: '#334155',    // slate-800
+            },
+            background: {
+              DEFAULT: '#f8fafc', // slate-50
+              paper: '#ffffff',
+            },
+            accent: {
+              DEFAULT: '#38bdf8', // sky-400
+            },
+            error: {
+              DEFAULT: '#ef4444', // red-500
+            },
+            success: {
+              DEFAULT: '#22c55e', // green-500
+            },
+            warning: {
+              DEFAULT: '#f59e42', // orange-400 (subtle, not yellow)
+            },
         },
         popover: {
           DEFAULT: "hsl(var(--popover))",

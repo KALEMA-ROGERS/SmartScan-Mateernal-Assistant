@@ -8,123 +8,117 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 247 248 252;
-    --foreground: 213 23% 14%;
+    --background: 210, 20%, 98%; /* very light blue-gray */
+    --foreground: 220, 26%, 14%; /* deep slate */
 
-    --card: 255 255 255;
-    --card-foreground: 213 23% 14%;
+    --card: 0, 0%, 100%; /* white */
+    --card-foreground: 220, 26%, 14%;
 
-    --popover: 255 255 255;
-    --popover-foreground: 213 23% 14%;
+    --popover: 0, 0%, 100%;
+    --popover-foreground: 220, 26%, 14%;
 
-    --primary: 197 85% 45%;
-    --primary-foreground: 255 255 255;
-    --primary-glow: 197 85% 65%;
+    --primary: 221, 83%, 53%; /* blue-600 */
+    --primary-foreground: 0, 0%, 100%;
+    --primary-glow: 221, 83%, 63%;
 
-    --secondary: 247 248 252;
-    --secondary-foreground: 213 23% 14%;
+    --secondary: 215, 19%, 35%; /* slate-500 */
+    --secondary-foreground: 0, 0%, 100%;
 
-    --muted: 243 244 249;
-    --muted-foreground: 213 15% 55%;
+    --muted: 210, 16%, 93%;
+    --muted-foreground: 220, 14%, 50%;
 
-    --accent: 197 85% 95%;
-    --accent-foreground: 197 85% 25%;
+    --accent: 198, 93%, 60%; /* sky-400 */
+    --accent-foreground: 221, 83%, 25%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 255 255 255;
+    --destructive: 0, 84%, 60%;
+    --destructive-foreground: 0, 0%, 100%;
 
-    --warning: 38 92% 50%;
-    --warning-foreground: 255 255 255;
+    --warning: 24, 100%, 60%; /* subtle orange, not yellow */
+    --warning-foreground: 0, 0%, 100%;
 
-    --success: 138 76% 32%;
-    --success-foreground: 255 255 255;
+    --success: 158, 64%, 52%;
+    --success-foreground: 0, 0%, 100%;
 
-    --border: 229 229 234;
-    --input: 243 244 249;
-    --ring: 197 85% 45%;
+    --border: 229, 229, 234;
+    --input: 243, 244, 249;
+    --ring: 197, 85%, 45%;
 
     --radius: 0.75rem;
 
     /* Medical gradients */
     --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
     --gradient-accent: linear-gradient(180deg, hsl(var(--accent)) 0%, hsl(var(--background)) 100%);
-    
+
     /* Medical shadows */
     --shadow-medical: 0 4px 20px -4px hsl(var(--primary) / 0.15);
     --shadow-elevated: 0 8px 30px -8px hsl(var(--primary) / 0.25);
-    
+
     /* Animation transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 0, 0%, 98%;
+    --sidebar-foreground: 240, 5.3%, 26.1%;
+    --sidebar-primary: 240, 5.9%, 10%;
+    --sidebar-primary-foreground: 0, 0%, 98%;
+    --sidebar-accent: 240, 4.8%, 95.9%;
+    --sidebar-accent-foreground: 240, 5.9%, 10%;
+    --sidebar-border: 220, 13%, 91%;
+    --sidebar-ring: 217.2, 91.2%, 59.8%;
   }
 
   .dark {
-    --background: 213 23% 8%;
-    --foreground: 247 248 252;
+    --background: 213, 23%, 8%;
+    --foreground: 247, 248, 252;
 
-    --card: 213 23% 12%;
-    --card-foreground: 247 248 252;
+    --card: 213, 23%, 12%;
+    --card-foreground: 247, 248, 252;
 
-    --popover: 213 23% 12%;
-    --popover-foreground: 247 248 252;
+    --popover: 213, 23%, 12%;
+    --popover-foreground: 247, 248, 252;
 
-    --primary: 197 85% 55%;
-    --primary-foreground: 213 23% 8%;
-    --primary-glow: 197 85% 75%;
+    --primary: 197, 85%, 55%;
+    --primary-foreground: 213, 23%, 8%;
+    --primary-glow: 197, 85%, 75%;
 
-    --secondary: 213 23% 16%;
-    --secondary-foreground: 247 248 252;
+    --secondary: 213, 23%, 16%;
+    --secondary-foreground: 247, 248, 252;
 
-    --muted: 213 23% 16%;
-    --muted-foreground: 213 15% 65%;
+    --muted: 213, 23%, 16%;
+    --muted-foreground: 213, 15%, 65%;
 
-    --accent: 197 85% 15%;
-    --accent-foreground: 197 85% 85%;
+    --accent: 197, 85%, 15%;
+    --accent-foreground: 197, 85%, 85%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 247 248 252;
+    --destructive: 0, 84%, 60%;
+    --destructive-foreground: 247, 248, 252;
 
-    --warning: 38 92% 50%;
-    --warning-foreground: 213 23% 8%;
+    --warning: 38, 92%, 50%;
+    --warning-foreground: 213, 23%, 8%;
 
-    --success: 138 76% 42%;
-    --success-foreground: 247 248 252;
+    --success: 138, 76%, 42%;
+    --success-foreground: 247, 248, 252;
 
-    --border: 213 23% 20%;
-    --input: 213 23% 16%;
-    --ring: 197 85% 55%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 213, 23%, 20%;
+    --input: 213, 23%, 16%;
+    --ring: 197, 85%, 55%;
+    --sidebar-background: 240, 5.9%, 10%;
+    --sidebar-foreground: 240, 4.8%, 95.9%;
+    --sidebar-primary: 224.3, 76.3%, 48%;
+    --sidebar-primary-foreground: 0, 0%, 100%;
+    --sidebar-accent: 240, 3.7%, 15.9%;
+    --sidebar-accent-foreground: 240, 4.8%, 95.9%;
+    --sidebar-border: 240, 3.7%, 15.9%;
+    --sidebar-ring: 217.2, 91.2%, 59.8%;
   }
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: hsl(var(--border));
   }
 
   body {
-    @apply bg-background text-foreground;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
   }
 }

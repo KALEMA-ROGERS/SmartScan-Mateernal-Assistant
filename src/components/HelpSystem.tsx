@@ -65,7 +65,7 @@ export const HelpSystem = ({ onClose }: HelpSystemProps) => {
   const faqs = [
     {
       question: "How accurate is the AI analysis?",
-      answer: "Our AI system achieves 94.2% accuracy in fetal position detection and 91.8% accuracy in gestational age estimation, based on validation with over 50,000 ultrasound images from certified medical facilities.",
+  answer: "Our AI system is validated on a large dataset from certified medical facilities and is designed to provide high accuracy in fetal position detection and gestational age estimation. For specific performance metrics, please consult the latest clinical validation report or contact support.",
       category: "accuracy"
     },
     {
@@ -102,7 +102,7 @@ export const HelpSystem = ({ onClose }: HelpSystemProps) => {
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-      <Card className="w-full max-w-4xl max-h-[90vh] overflow-y-auto medical-card">
+  <Card className="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-card border border-border/50 shadow-medical rounded-xl">
         <CardHeader className="pb-4">
           <CardTitle className="flex items-center gap-2">
             <HelpCircle className="h-5 w-5" />
@@ -146,7 +146,7 @@ export const HelpSystem = ({ onClose }: HelpSystemProps) => {
                 {tutorials.map((tutorial) => {
                   const IconComponent = tutorial.icon;
                   return (
-                    <Card key={tutorial.id} className="hover:shadow-md transition-shadow cursor-pointer">
+                    <Card key={tutorial.id} className="bg-card border border-border/50 shadow-medical hover:shadow-elevated transition-all rounded-xl cursor-pointer">
                       <CardContent className="p-4">
                         <div className="flex items-start gap-4">
                           <div className="p-2 bg-medical-primary/10 rounded-lg">
