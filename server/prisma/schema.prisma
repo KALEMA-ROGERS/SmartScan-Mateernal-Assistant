@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  role      String
+  createdAt DateTime @default(now())
+}
+
+model Patient {
+  id        String   @id @default(cuid())
+  name      String
+  dob       DateTime?
+  number    String?  @unique
+  scans     Scan[]
+  createdAt DateTime @default(now())
+}
+
+model Scan {
+  id             String   @id @default(cuid())
+  patient        Patient  @relation(fields: [patientId], references: [id])
+  patientId      String
+  imagePath      String
+  annotation     String?
+  notes          String?
+  gestationalAge Int?
+  riskLevel      String?
+  createdAt      DateTime @default(now())
+}
